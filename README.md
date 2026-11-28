@@ -39,8 +39,18 @@ docker pull lferrarotti74/speedtest-ookla:latest
 ### Run a Basic Speed Test
 
 ```bash
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr
 ```
+
+### License and GDPR Acceptance
+
+The `speedtest` command in this image is a wrapper that always adds `--accept-license --accept-gdpr`. **By running it, you accept Ookla's license, [Terms of Use](https://www.speedtest.net/about/terms) and [Privacy Policy](https://www.speedtest.net/about/privacy).**
+
+Include `speedtest` after the image name: `docker run <image> --format=json` fails with `executable file not found`.
+
+The examples below pass both flags explicitly. This is optional with current images, but required with older ones when you use `docker run <image> speedtest`.
+
+Ookla limits how often you can run tests. If you see `Limit reached: Too many requests received`, wait before trying again and schedule tests less frequently.
 
 ## Usage Examples
 
@@ -50,58 +60,58 @@ Run a standard speed test:
 
 ```bash
 # Basic speed test
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr
 
-# Speed test with specific server ID
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --server-id=12345
+# Speed test with a specific server (replace SERVER_ID with an ID from the server list)
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --server-id=SERVER_ID
 ```
 
 ### List Available Servers
 
 ```bash
 # List nearby servers
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest -L
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr -L
 ```
 
 ### Output Formats
 
 ```bash
 # JSON output
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --format=json
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=json
 
 # CSV output
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --format=csv
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=csv
 
-# JSONL output for logging
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --format=jsonl
+# JSONL output (one line per progress event and result)
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=jsonl
 
 # Pretty JSON output
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --format=json-pretty
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=json-pretty
 
 # TSV output
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --format=tsv
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=tsv
 ```
 
 ### Advanced Options
 
 ```bash
 # Verbose output
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest -v
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr -v
 
 # Multiple verbosity levels
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest -vv
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr -vv
 
 # Specify precision
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --precision=4
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --precision=4
 
 # Use specific units
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --unit=Gbps
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --unit=Gbps
 
 # Auto-scaled decimal bits
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest -a
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr -a
 
 # Show server selection details
-docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --selection-details
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --selection-details
 ```
 
 ### Using with Docker Compose
@@ -109,29 +119,26 @@ docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --selection-detai
 Create a `docker-compose.yml` file:
 
 ```yaml
-version: '3.8'
-
 services:
   speedtest:
     image: lferrarotti74/speedtest-ookla:latest
-    command: ["speedtest", "--format=json"]
+    command: ["speedtest", "--accept-license", "--accept-gdpr", "--format=json"]
     
-  # Scheduled speed test (requires cron or similar)
-  speedtest-scheduled:
+  # CSV output (schedule it with cron or similar)
+  speedtest-csv:
     image: lferrarotti74/speedtest-ookla:latest
-    command: ["speedtest", "--format=csv"]
-    volumes:
-      - ./results:/results
+    command: ["speedtest", "--accept-license", "--accept-gdpr", "--format=csv"]
 ```
 
 ### Automated Testing with Results Storage
 
 ```bash
-# Save results to a file
-docker run --rm -v $(pwd)/results:/results lferrarotti74/speedtest-ookla:latest speedtest --format=csv > results/speedtest-$(date +%Y%m%d-%H%M%S).csv
+# Save results to a file on the host
+mkdir -p results
+docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=csv > results/speedtest-$(date +%Y%m%d-%H%M%S).csv
 
 # Run periodic tests (example with cron)
-# Add to crontab: */30 * * * * docker run --rm -v /path/to/results:/results lferrarotti74/speedtest-ookla:latest speedtest --format=json >> /path/to/results/speedtest.jsonl
+# Add to crontab: 0 * * * * docker run --rm lferrarotti74/speedtest-ookla:latest speedtest --accept-license --accept-gdpr --format=json >> /path/to/results/speedtest.jsonl
 ```
 
 ## Available Command Options
@@ -170,7 +177,7 @@ The Speedtest CLI supports various options:
 ### Security Options
 - `--ca-certificate=ARG` - CA Certificate bundle path
 
-### Legacy Options (Docker Container Specific)
+### License Options (added automatically by this image)
 - `--accept-license` - Accept license without prompt
 - `--accept-gdpr` - Accept GDPR without prompt
 
@@ -204,7 +211,8 @@ To build the Docker image yourself:
 ```bash
 git clone https://github.com/lferrarotti74/SpeedTest-Ookla.git
 cd SpeedTest-Ookla
-docker build -t speedtest-ookla .
+. ./env/.env
+docker build --build-arg VERSION="$SPEEDTEST_VERSION" -t speedtest-ookla .
 ```
 
 ## Documentation

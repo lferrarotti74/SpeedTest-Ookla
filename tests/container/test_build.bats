@@ -68,6 +68,13 @@ teardown() {
     print_success "Speedtest binary has correct permissions"
 }
 
+@test "speedtest wrapper should add license and GDPR flags" {
+    run run_shell_container_output "cat /usr/local/bin/speedtest"
+    [ "$status" -eq 0 ]
+    [[ "$output" =~ "--accept-license --accept-gdpr \"\$@\"" ]]
+    print_success "Wrapper adds the acceptance flags"
+}
+
 @test "Container should be based on Alpine Linux" {
     run run_shell_container_output "cat /etc/os-release"
     [ "$status" -eq 0 ]

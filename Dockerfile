@@ -31,7 +31,8 @@ RUN echo "CACHEBUST=${CACHEBUST}" > /dev/null && \
     esac && \
     cd /tmp && \
     curl --proto "=https" --tlsv1.2 -sSf -L "https://install.speedtest.net/app/cli/ookla-speedtest-${VERSION}-linux-${_arch}.tgz" | tar xz && \
-    mv /tmp/speedtest /usr/local/bin/ && \
+    mkdir -p /usr/local/libexec && \
+    mv /tmp/speedtest /usr/local/libexec/ && \
     rm -rf /tmp/speedtest.* && \
     rm -rf /var/cache/apk/* && \
     addgroup -S speedtest \
@@ -40,6 +41,10 @@ RUN echo "CACHEBUST=${CACHEBUST}" > /dev/null && \
 # Copy aliases script (make sure it's executable)
 COPY scripts/aliases.sh /etc/profile.d/aliases.sh
 RUN chmod +x /etc/profile.d/aliases.sh
+
+# Copy the speedtest wrapper, which adds the license and GDPR acceptance flags
+COPY scripts/speedtest.sh /usr/local/bin/speedtest
+RUN chmod 755 /usr/local/bin/speedtest
 
 USER speedtest
 WORKDIR /home/speedtest

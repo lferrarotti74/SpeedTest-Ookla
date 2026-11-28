@@ -15,12 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Updated project documentation to follow community standards
+- `speedtest` is now a wrapper that accepts Ookla's license and GDPR terms automatically, replacing the shell alias
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+- `docker run <image> speedtest` no longer stops at the license or GDPR prompt (#288)
 
 ### Security
 
