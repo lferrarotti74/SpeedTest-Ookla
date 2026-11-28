@@ -15,22 +15,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: dockerhub-description
+  group: dockerhub-description-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    # A manual run from another branch must not publish unmerged text
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.2.0
-
-      - name: Update Docker Hub description
-        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: lferrarotti74/speedtest-ookla
-          readme-filepath: ./DOCKERHUB.md
+    uses: lferrarotti74/github-workflows-templates/.github/workflows/dockerhub-description.yml@55e5fa0d86e5f69b2c1ae389b77bea06c6b0d5c7
+    with:
+      repository: lferrarotti74/speedtest-ookla
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
