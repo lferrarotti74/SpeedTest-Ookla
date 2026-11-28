@@ -17,7 +17,7 @@ By using this Docker container and the Speedtest CLI application, you agree to c
 ### Usage Restrictions
 - The Speedtest CLI is provided for personal and internal business use
 - Commercial redistribution of the Speedtest CLI software requires explicit permission from Ookla
-- Users must accept Ookla's license terms when running the Speedtest CLI
+- Users must accept Ookla's license terms when running the Speedtest CLI. The `speedtest` command in this image passes `--accept-license --accept-gdpr` automatically, so running it means you accept them
 - Data collected during speed tests is subject to Ookla's privacy policy
 
 ### Attribution Requirements

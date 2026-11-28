@@ -58,7 +58,8 @@ This project and everyone participating in it is governed by our [Code of Conduc
    ```
 3. Build the Docker image locally:
    ```bash
-   docker build -t speedtest-ookla:dev .
+   . ./env/.env
+   docker build --build-arg VERSION="$SPEEDTEST_VERSION" -t speedtest-ookla:dev .
    ```
 4. Create a branch for your changes:
    ```bash
@@ -86,7 +87,8 @@ The project includes comprehensive automated tests using the BATS (Bash Automate
 
 2. **Build the test image:**
    ```bash
-   docker build --tag speedtest-test:latest .
+   . ./env/.env
+   docker build --build-arg VERSION="$SPEEDTEST_VERSION" --tag speedtest-ookla:latest .
    ```
 
 3. **Run all tests:**
@@ -98,7 +100,7 @@ The project includes comprehensive automated tests using the BATS (Bash Automate
    bats tests/cli/
    
    # Run all tests
-   bats tests/
+   bats tests/container/ tests/cli/
    ```
 
 **Test Categories:**
@@ -111,7 +113,8 @@ The project includes comprehensive automated tests using the BATS (Bash Automate
 
 1. **Build and test the Docker image:**
    ```bash
-   docker build -t speedtest-ookla:test .
+   . ./env/.env
+   docker build --build-arg VERSION="$SPEEDTEST_VERSION" -t speedtest-ookla:test .
    ```
 
 2. **Test basic functionality:**
@@ -196,7 +199,6 @@ Please include:
 - What problem this solves or what feature it adds
 - How you tested your changes (include Docker commands used)
 - Any breaking changes to the container interface
-- Test results with HDHomeRun devices (if applicable)
 - Image size impact (before/after)
 
 ## Reporting Issues
@@ -212,7 +214,6 @@ Please include:
 - Include relevant system information:
   - Docker version
   - Host OS (Linux/macOS/Windows)
-  - HDHomeRun model and firmware version
   - Network configuration
 - Add command output or error messages
 - Use the appropriate issue template
@@ -255,7 +256,7 @@ Contributors will be recognized in:
 
 ## License
 
-By contributing to LibHdHomerun-Docker, you agree that your contributions will be licensed under the same license as the project (MIT License).
+By contributing to SpeedTest-Ookla, you agree that your contributions will be licensed under the same license as the project (MIT License).
 
 ---
 
