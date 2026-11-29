@@ -24,7 +24,7 @@ on:
 
 jobs:
   call-reusable:
-    uses: lferrarotti74/github-workflows-templates/.github/workflows/create-release.yml@9f511ac2c24e3b868613cb6c858550039406238e
+    uses: lferrarotti74/github-workflows-templates/.github/workflows/create-release.yml@0f2bfeee84518f7238473e5c524a437f0e09b931
     with:
       tag: ${{ inputs.tag }}
       dry_run: ${{ inputs.dry_run }}
