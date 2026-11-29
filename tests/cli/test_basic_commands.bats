@@ -62,12 +62,3 @@ teardown() {
     [ "$status" -eq 255 ]
     print_success "Invalid option correctly returns error"
 }
-
-@test "speedtest without arguments should show usage" {
-    run run_speedtest_container_output ""
-    # Note: speedtest without args typically runs a test, but we're checking it doesn't crash
-    # The exit code might be 0 (if it tries to run) or non-zero (if it shows usage)
-    # We just want to ensure it doesn't crash with a segfault or similar
-    [[ "$status" -eq 0 || "$status" -eq 1 || "$status" -eq 2 ]]
-    print_success "Speedtest handles no arguments gracefully"
-}

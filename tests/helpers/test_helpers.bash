@@ -89,7 +89,7 @@ get_container_exit_code() {
 
 # Helper function to check if speedtest binary exists in container
 check_speedtest_binary() {
-    run_speedtest_container "which speedtest" > /dev/null 2>&1
+    run_shell_container "which speedtest" > /dev/null 2>&1
     return $?
 }
 
