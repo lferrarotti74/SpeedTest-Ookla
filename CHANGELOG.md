@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Deprecated
 
 ### Removed
+- Pre-seeded `speedtest-cli.json`: its stored GDPR acceptance had expired, and the wrapper now passes the acceptance flags
 
 ### Fixed
 - `docker run <image> speedtest` no longer stops at the license or GDPR prompt (#288)
