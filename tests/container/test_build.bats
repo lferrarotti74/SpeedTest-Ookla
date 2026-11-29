@@ -55,12 +55,6 @@ teardown() {
     print_success "Aliases script exists"
 }
 
-@test "Container should have speedtest-cli.json configuration" {
-    run run_shell_container "test -f /home/speedtest/.config/ookla/speedtest-cli.json"
-    [ "$status" -eq 0 ]
-    print_success "Speedtest CLI configuration exists"
-}
-
 @test "Container should have proper file permissions" {
     run run_shell_container_output "ls -la /usr/local/bin/speedtest"
     [ "$status" -eq 0 ]

@@ -49,7 +49,5 @@ RUN chmod 755 /usr/local/bin/speedtest
 USER speedtest
 WORKDIR /home/speedtest
 RUN mkdir -p /home/speedtest/.config/ookla/
-COPY scripts/speedtest-cli.json /home/speedtest/.config/ookla/speedtest-cli.json
-#RUN speedtest --accept-license --accept-gdpr --help > /dev/null 2>&1 || true
 
 CMD ["/bin/sh", "-l"]
