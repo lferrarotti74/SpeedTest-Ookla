@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   sync-main-to-dev:
-    uses: lferrarotti74/github-workflows-templates/.github/workflows/sync-main-to-dev.yml@0f2bfeee84518f7238473e5c524a437f0e09b931
+    uses: lferrarotti74/github-workflows-templates/.github/workflows/sync-main-to-dev.yml@0e94b29326cfcbabe3623fdd0dfc56b3e4da421f
     with:
       source_branch: main
       target_branch: dev
