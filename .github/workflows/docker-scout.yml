@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   scout-docker-image:
-    uses: lferrarotti74/github-workflows-templates/.github/workflows/docker-scout.yml@0e94b29326cfcbabe3623fdd0dfc56b3e4da421f
+    uses: lferrarotti74/github-workflows-templates/.github/workflows/docker-scout.yml@128ba586707fd81eb4f919f40054bb221ecb347d
     with:
       image_name: lferrarotti74/speedtest-ookla
       compare_tag: latest
